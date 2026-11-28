@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "title": "Building a minimal Container runtime",
+      "description": "Build a lightweight Linux container runtime to see how process isolation works. Use core Linux primitives to launch programs in their own namespaces and give them a separate root filesystem.",
+      "body": [
+        "<ul>",
+        "<li><p><strong>Key Features:</strong></p>",
+        "</li>",
+        "<li>Use Linux namespaces (PID, UTS, MNT; optional USER/NET) to isolate processes.</li>",
+        "<li>Provide a separate root filesystem.</li>",
+        "<li>Run arbitrary commands inside the isolated environment through a simple CLI: mdocker run /bin/bash</li>",
+        "<li>Set basic resource limits using cgroups (CPU, memory, pids).</li>",
+        "<li>Re-exec the program to enter child mode and create an isolated process tree.</li>",
+        "<li>Forward the container’s stdin, stdout, and stderr to the host terminal.</li>",
+        "<li><strong>Optional Features:</strong> Implement basic virtual networking using veth pairs or isolated network namespaces.</li>",
+        "</ul>"
+      ]
+    },
+    {
+      "title": "Network Traffic Analysis",
+      "description": "Inspect a supplied, sanitised packet capture and distinguish ordinary traffic from suspicious patterns. Explain what the evidence supports in a short incident report.",
+      "body": [
+        "<ul>",
+        "  <li>Establish what ordinary traffic looks like in the sample.</li>",
+        "  <li>Summarize your findings, evidence, and limitations in a short incident report.</li>",
+        "  <li>Recommend defensive monitoring improvements based on the findings.</li>",
+        "</ul>"
+      ]
+    },
+    {
+      "title": "End-to-End Encrypted Web-Based File Storage and Sharing Platform",
+      "description": "Build a browser-based file store where users can upload, organise, and share files privately. Use strong authentication, access controls, and encryption to protect files and manage who can open them.",
+      "body": [
+        "<ul>",
+        "<li><p><strong>Key Features:</strong></p>",
+        "</li>",
+        "<li>User authentication with MFA code generation.</li>",
+        "<li>Role-based access control for shared folders and files.</li>",
+        "<li>Client-side or server-side encryption for all stored content.</li>",
+        "<li>Secure upload, download, and sharing links.</li>",
+        "<li>Detailed audit logs for all actions.</li>",
+        "<li>NOTE: The MFA code generation algorithm must be written from scratch.</li>",
+        "</ul>"
+      ]
+    },
+    {
+      "title": "Universal Steganography Tool",
+      "description": "Build a toolkit for inspecting images, audio, video, and text for hidden data. Identify supported file formats automatically and bring scanning, embedding, and extraction into one workflow.",
+      "body": [
+        "<ul>",
+        "<li><p><strong>Key Features:</strong></p>",
+        "</li>",
+        "<li>Automatically detect input file type and apply suitable steganalysis methods.</li>",
+        "<li>Analyze files for hidden information via: LSB inspection, Metadata anomalies, Appended/extra data structures.</li>",
+        "<li>Provide a modular plugin system to add new analysis algorithms.</li>",
+        "<li>Command-line interface or optional graphical interface.</li>",
+        "<li>Enable standard steganography operations like embedding and extraction in supported formats.</li>",
+        "<li>Custom Steganography Detection: Create your method for hiding data in images.</li>",
+        "</ul>"
+      ]
+    }
+  ]
+}

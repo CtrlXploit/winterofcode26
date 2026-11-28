@@ -1,0 +1,27 @@
+---
+import "../styles/site.css";
+import { event, url } from "../data/event.js";
+
+const pageTitle = event.title + " (" + event.year + ")";
+const description = "Winter of Code is an online programme for students at IIT (ISM) Dhanbad to get started with open-source development.";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url("images/favicon.png")} type="image/png" />
+    <link rel="apple-touch-icon" href={url("images/apple-touch-icon.png")} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+  </body>
+</html>

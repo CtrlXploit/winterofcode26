@@ -1,0 +1,5 @@
+---
+import { url } from "../data/event.js";
+const { name } = Astro.props;
+---
+<span class:list={["icon", "icon-" + name]} style={"--icon: url('" + url("images/icons/" + name + ".svg") + "')"} aria-hidden="true"></span>

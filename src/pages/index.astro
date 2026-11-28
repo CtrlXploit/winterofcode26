@@ -1,0 +1,146 @@
+---
+import Site from "../layouts/Site.astro";
+import Navigation from "../components/Navigation.astro";
+import Tracks from "../components/Tracks.astro";
+import Icon from "../components/Icon.astro";
+import { event, socials, url } from "../data/event.js";
+import faqColumns from "../data/faq.json";
+---
+<Site>
+  <header id="header">
+    <h1 class="sr-only">{event.title} ({event.year})</h1>
+    <div class="hero-image">
+      <div class="hero-container">
+        <picture>
+          <source media="(min-width: 768px)" srcset={url("images/art-woc.jpg")} width="3841" height="1393" />
+          <img class="img-fluid" src={url("images/art-woc-mobile.jpeg")} width="2172" height="1393" alt="" fetchpriority="high" />
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <Navigation />
+
+  <main id="content" tabindex="-1">
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 col-12 text-white">
+            <h2 class="section-heading" id="about-title">{event.title} is Cyber Labs’ ninth Winter Hackathon.</h2>
+            <p class="mt-3">
+              The {event.year} edition brings together technology enthusiasts at IIT (ISM) Dhanbad to build
+              open-source tools that solve real-life problems.
+            </p>
+          </div>
+          <div class="col-lg-6 col-12 text-white flex-center">
+            <div class="art">
+              <div class="line line-1">
+                <img class="img-fluid" src={url("images/art-100.png")} alt="100+" />
+                <div class="text">Hackers</div>
+              </div>
+              <div class="line line-2">
+                <img class="img-fluid" src={url("images/art-30.png")} alt="30" />
+                <div class="text">Days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="welcome" aria-labelledby="welcome-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 mx-auto text-center text-white">
+            <h2 id="welcome-title">Everyone is Welcome!</h2>
+            <p class="mt-5">
+              Talent is universal, but opportunities are not.
+              So, we here at Cyber Labs, IIT(ISM) Dhanbad give you a golden opportunity to look into the infinite sky of technology
+              and add to the stars.
+            </p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="row mt-5 cards">
+            <div class="col-lg-4 col-12 my-3">
+              <div class="welcome-card">
+                <img class="welcome-photo" src={url("images/no-prerequisites.jpeg")} width="720" height="520" alt="" loading="lazy" />
+                <div class="welcome-copy">
+                  <h3>No Pre-requisites</h3>
+                  <p>Students do not need any pre-requisite knowledge or experience of any field they're interested in, to participate.
+                    It's the best opportunity to start from scratch and build your skills under the guidance of experienced individuals.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-12 my-3">
+              <div class="welcome-card">
+                <img class="welcome-photo" src={url("images/no-fee.jpeg")} width="720" height="520" alt="" loading="lazy" />
+                <div class="welcome-copy">
+                  <h3>No Fees</h3>
+                  <p>The best things in life are free. This fascinating learning experience costs you nothing more than some hours of your hard work and dedication.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-12 my-3">
+              <div class="welcome-card">
+                <img class="welcome-photo" src={url("images/to-build.jpeg")} width="720" height="520" alt="" loading="lazy" />
+                <div class="welcome-copy">
+                  <h3>Kick off to Open-Source</h3>
+                  <p>A journey of a thousand miles begins with a single step. Make your first move with Winter of Code and kick-start your journey in the world of open source software development.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Tracks />
+
+    <section id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <h2 class="section-heading" id="rules-title">RULES &amp; ELIGIBILITY</h2>
+        <ul class="rule-list">
+          <li><strong>Eligibility:</strong><p>This contest is exclusively for the first year students currently studying in IIT (ISM), Dhanbad.</p></li>
+          <li><strong>For successful completion of the contest:</strong><p>Project completion/adequate progress is mandatory.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 mx-auto text-center">
+            <h2 class="display-heading" id="faq-title">FAQ</h2>
+            <p class="mt-3">
+              At Winter of Code, we strive to bring together developers to participate in the hackathon irrespective of
+              their gender, race, ethnicity, socioeconomic background or sexual orientation. We usually try to keep
+              things simple. Read FAQs to phase out any ambiguity.
+            </p>
+          </div>
+        </div>
+        <div class="row mt-5">
+          {faqColumns.map((column) => (
+            <div class="col-lg-6 col-12">
+              {column.map(({ question, answer }) => (
+                <details class="faq-card my-3" name="faq">
+                  <summary class="card-header">{question}</summary>
+                  <div class="card-body">{answer}</div>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="mx-auto text-center">
+          <p class="mt-5">Did we miss something?</p>
+          <div class="contact-links">
+            <a href="mailto:cyberlabs@iitism.ac.in"><Icon name="envelope" /> cyberlabs@iitism.ac.in</a>
+            {["facebook", "linkedin", "instagram"].map((name) => (
+              <a href={socials[name].href} target="_blank" rel="noopener noreferrer" aria-label={socials[name].name}><Icon name={name} /></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Site>

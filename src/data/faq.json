@@ -1,0 +1,38 @@
+[
+  [
+    {
+      "question": "Do I need to stay in campus during winters to participate in Winter of Code?",
+      "answer": "No. The competition will be online, so you can participate from anywhere."
+    },
+    {
+      "question": "Is this competition only for the first years?",
+      "answer": "Yes. The competition is exclusively for the first year students of IIT (ISM), Dhanbad."
+    },
+    {
+      "question": "Is this a team event or an individual event?",
+      "answer": "Winter of Code is an individual event."
+    },
+    {
+      "question": "I have no prior experience in open source software development, can I still participate?",
+      "answer": "Of course! Open source software (OSS) is all about learning and developing. Everyone starts from the basics and eventually gets better at contributing quality code day by day. No matter whether you are a newbie or an experienced programmer/developer. Winter of Code has something for you, too."
+    }
+  ],
+  [
+    {
+      "question": "Are there any fees for participating in the Winter of code?",
+      "answer": "No. All you have to do is register and get coding."
+    },
+    {
+      "question": "How does the application process work?",
+      "answer": "Participants have to first select any one of the suggested projects by Cyber Labs and submit a project proposal detailing what they plan to do. Once their proposal is selected, they can start working on their projects, under the guidance of their respective mentors."
+    },
+    {
+      "question": "What will I get after participating in Winter Of Code?",
+      "answer": "Knowledge and invaluable Experience. OSS is a vast field and with this contest, we hope to give you a taste of the GSoC (Google Summer of Code) and many other reputed competitions by giving you a glimpse of the environment. You will get to work on real-world problems in the competition, helping you learn new things and test your programming skills. Not to mention, exciting goodies await you."
+    },
+    {
+      "question": "I am not a student of IIT (ISM), Dhanbad. Can I participate?",
+      "answer": "Only first-year students at IIT (ISM) Dhanbad are eligible to participate in Winter of Code."
+    }
+  ]
+]

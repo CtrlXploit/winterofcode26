@@ -1,0 +1,103 @@
+---
+import { tracks, url } from "../data/event.js";
+const briefs = import.meta.glob("../data/projects/*.json", { eager: true, import: "default" });
+const projectTracks = tracks.map((track) => ({
+  ...track,
+  content: briefs["../data/projects/" + track.slug + ".json"],
+}));
+---
+<section id="tracks" aria-labelledby="tracks-title">
+  <div class="container">
+    <div class="tracks-intro">
+      <h2 id="tracks-title">Projects offered by Cyber Labs</h2>
+      <p>Open a track to read the briefs, then choose one project to work on.</p>
+    </div>
+    <ul class="track-list" role="list">
+      {projectTracks.map(({ slug, name, image, description, content }) => (
+        <li>
+          <button
+            class="track-row"
+            type="button"
+            data-track={slug}
+            aria-haspopup="dialog"
+            aria-labelledby={slug + "-name"}
+            aria-describedby={slug + "-description " + slug + "-count"}
+          >
+            <img class="track-row__image" src={url("images/" + image)} width="36" height="36" alt="" loading="lazy" />
+            <span class="track-row__name" id={slug + "-name"}>{name}</span>
+            <span class="track-row__description" id={slug + "-description"}>{description}</span>
+            <span class="track-row__count" id={slug + "-count"}>
+              {content.projects.length} {content.projects.length === 1 ? "project" : "projects"}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog id="trackModal" aria-labelledby="track-title">
+    <div class="modal-content">
+      <div class="modal-text">
+        <h2 class="modal-title" id="track-title" tabindex="-1"></h2>
+        <div class="modal-body">
+          {projectTracks.map(({ slug, name, content }) => (
+            <div data-panel={slug} data-name={name} hidden>
+              {content.guidelines && (
+                <details class="project-card">
+                  <summary>Important Guidelines</summary>
+                  <div class="project-copy"><Fragment set:html={content.guidelines.join("\n")} /></div>
+                </details>
+              )}
+              {content.projects.map(({ title, description, body }) => (
+                <details class="project-card" name="project">
+                  <summary>{title}</summary>
+                  <div class="project-copy">
+                    <p class="project-description">{description}</p>
+                    <Fragment set:html={body.join("\n")} />
+                  </div>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+        <button class="btn" type="button" id="nextTrack">Next track</button>
+      </div>
+      <form method="dialog">
+        <button class="close" aria-label="Close project track"><span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#trackModal")!;
+  const title = dialog.querySelector<HTMLElement>("#track-title")!;
+  const panels = [...dialog.querySelectorAll<HTMLElement>("[data-panel]")];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-track]")];
+  let current = 0;
+
+  function selectTrack(index: number) {
+    panels[current].hidden = true;
+    for (const brief of panels[current].querySelectorAll("details[open]")) {
+      brief.removeAttribute("open");
+    }
+    current = index;
+    panels[current].hidden = false;
+    title.textContent = panels[current].dataset.name ?? "";
+    if (!dialog.open) dialog.showModal();
+    title.focus();
+    dialog.querySelector(".modal-text")?.scrollTo(0, 0);
+  }
+
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener("click", () => selectTrack(index));
+  }
+
+  dialog.querySelector("#nextTrack")?.addEventListener("click", () => {
+    selectTrack((current + 1) % panels.length);
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

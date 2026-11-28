@@ -1,0 +1,85 @@
+---
+import Icon from "./Icon.astro";
+import { event, formatScheduleDate, socials, url } from "../data/event.js";
+
+const more = [
+  { id: "rules", label: "Rules" },
+  { id: "faq", label: "FAQ" },
+];
+---
+<div class="container navbar-container">
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a class="brand-title" href="#header" aria-label={event.title + " home"}>
+        <img src={url("images/logo-fullsize.png")} width="60" height="58" alt="" />
+      </a>
+      <button class="navbar-toggler" type="button" aria-label="Toggle navigation" aria-controls="navbarResponsive" aria-expanded="false">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <div class="navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#tracks">Projects</a></li>
+          <li class="nav-item">
+            <details class="nav-dropdown">
+              <summary class="nav-link">Schedule</summary>
+              <div class="dropdown-menu schedule">
+                <time datetime={event.startDate}>{formatScheduleDate(event.startDate)}</time>
+                {" – "}
+                <time datetime={event.endDate}>{formatScheduleDate(event.endDate)}</time>
+              </div>
+            </details>
+          </li>
+          <li class="nav-item">
+            <details class="nav-dropdown">
+              <summary class="nav-link dropdown-toggle">More</summary>
+              <div class="dropdown-menu">
+                {more.map(({ id, label }) => <a class="nav-link" href={"#" + id}>{label}</a>)}
+              </div>
+            </details>
+          </li>
+          <li>
+            <ul class="nav-icons">
+              {["github", "facebook", "youtube"].map((name) => (
+                <li class="nav-item">
+                  <a class="nav-link" href={socials[name].href} target="_blank" rel="noopener noreferrer" aria-label={socials[name].name}><Icon name={name} /></a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<script>
+  const nav = document.querySelector(".navbar");
+  const toggle = nav?.querySelector<HTMLButtonElement>(".navbar-toggler");
+  const dropdowns = nav?.querySelectorAll<HTMLDetailsElement>(".nav-dropdown");
+
+  toggle?.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    for (const dropdown of dropdowns ?? []) {
+      if (!dropdown.contains(target) || target.closest("a")) dropdown.open = false;
+    }
+    if (target.closest('a[href^="#"]') || !nav?.contains(target)) {
+      toggle?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  nav?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openDropdown = nav.querySelector<HTMLDetailsElement>(".nav-dropdown[open]");
+    if (openDropdown) {
+      openDropdown.open = false;
+      openDropdown.querySelector("summary")?.focus();
+    } else if (toggle?.getAttribute("aria-expanded") === "true") {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+</script>
