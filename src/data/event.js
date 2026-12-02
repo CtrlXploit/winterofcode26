@@ -25,25 +25,25 @@ export const tracks = [
     slug: "infosec",
     name: "Infosec",
     image: "tracks-infosec.png",
-    description: "Explore Linux isolation, network analysis, and encrypted file sharing.",
+    description: "Cryptanalysis, steganography, malware analysis, and container internals.",
   },
   {
     slug: "web-development",
     name: "Web Development",
     image: "tracks-webd.png",
-    description: "Build browser projects for studying, campus life, and local play.",
+    description: "Campus discussion, inventory SaaS, hospital OPD, a DSA tracker, and a co-op firefighting game.",
   },
   {
     slug: "app-development",
     name: "App Development",
     image: "tracks-ad.png",
-    description: "Build mobile tools for ordering food, exchanging items, or studying.",
+    description: "Android apps for home services, insurance, hostel repairs, and student budgets.",
   },
   {
     slug: "machine-learning",
     name: "Machine Learning",
     image: "tracks-ml.png",
-    description: "Implement and test a machine learning library from scratch.",
+    description: "Implement a machine learning library from scratch and compete on Kaggle.",
   },
   {
     slug: "ui-ux-design",
@@ -55,7 +55,7 @@ export const tracks = [
     slug: "blockchain",
     name: "Blockchain",
     image: "tracks-blockchain.png",
-    description: "Make shipments, donations, and other records easier to verify.",
+    description: "Solidity contracts for relief drives, micro-lending, hotel bookings, and medicine supply chains.",
   },
 ];
 

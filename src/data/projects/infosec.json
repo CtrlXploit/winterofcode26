@@ -1,63 +1,64 @@
 {
   "projects": [
     {
+      "title": "AUTOMATED RSA CRYPTANALYSIS TOOLKIT",
+      "description": "Build a command-line toolkit that analyses an RSA public key and ciphertext, detects weaknesses in the key, and recovers the plaintext without the private key. It comes in two parts. First, implement RSA from scratch, key generation with primality testing, modular exponentiation, the extended Euclidean algorithm, the private exponent, encryption, decryption and signatures WITHOUT using crypto libraries for the maths. Then build an engine that, given only parameters, works out which weakness is present and launches the right attack on its own.",
+      "body": [
+        "<h3>Key Features</h3>",
+        "<ul><li>RSA core from scratch: arbitrary key sizes, able to generate both vulnerableand safe keys. Big-integer handling (Python int, GMP) is fine; the number theory is yours.</li><li>Auto-diagnosis: given only a parameter file (n, e, c and any extras), the tool decides which attack applies and runs it, with no manual flags.</li><li>A meaningful spread of attacks across the tiers below; which ones, and how many, is for you to research.</li><li>A diagnosis report per crack: which test tripped and what gave the weakness away (e.g. &quot;|p-q| small: Fermat converged in 3 iterations&quot;).</li><li>An installable CLI (AUR, pip/pipx, Makefile or static binary) that runs as <code>rsa-slicer challenge.txt</code> from anywhere. Target environment: Linux.</li><li>A short writeup per attack: its precondition, why it works, and its limits.</li><li>A written report or presentation, in your own words, covering the whole project: setup, working, architecture, maths, logic and bibliography.</li></ul>",
+        "<h3>Attack Tiers</h3>",
+        "<p>Research which attacks live in each tier and implement a spread across them. Start low - the first tiers need only number theory; Tier 4 needs lattices.</p>",
+        "<ul><li>Tier 1 - Factorization</li><li>Tier 2 - Exponent and Modulus Abuse</li><li>Tier 3 - Message Structure</li><li>Tier 4 - Lattice Attacks and Coppersmith's Method</li></ul>",
+        "<h3>Stretch Goals</h3>",
+        "<ul><li>The full Tier 4 lattice suite: Coppersmith's method (via LLL) and Boneh-Durfee, the stereotyped-message attacks, partial-p, short-pad and ROCA on top of it. SageMath or a lattice library (fpylll) is allowed.</li><li>An automated triage front-end that scores attacks by cheap tests first (is e small? is n near a square? does e/n have a short continued fraction?) and runs the most promising one, reporting its reasoning.</li></ul>",
+        "<h3>Resources</h3>",
+        "<ol><li><a href=\"https://pwn.college/intro-to-cybersecurity/cryptography/\">https://pwn.college/intro-to-cybersecurity/cryptography/</a> [assymetric encryption only]</li><li><a href=\"https://cryptohack.org/challenges/rsa/\">https://cryptohack.org/challenges/rsa/</a> [for practice/building intuition]</li><li><a href=\"https://www.reubenbinns.com/blog/self-sufficient-programming-rsa-cryptosystem-with-plain-python/\">https://www.reubenbinns.com/blog/self-sufficient-programming-rsa-cryptosystem-with-plain-python/</a></li><li><a href=\"https://emrehangorgec.medium.com/implementing-rsa-for-digital-signature-from-scratch-f6f416d9878f\">https://emrehangorgec.medium.com/implementing-rsa-for-digital-signature-from-scratch-f6f416d9878f</a></li><li><a href=\"https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf\">https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf</a></li><li><a href=\"https://hacktricks.wiki/en/crypto/public-key/rsa/index.html\">https://hacktricks.wiki/en/crypto/public-key/rsa/index.html</a></li><li><a href=\"https://bnaskrecki.faculty.wmi.amu.edu.pl/crypto/book/part9_rsa/ch26_attacks_on_rsa.html\">https://bnaskrecki.faculty.wmi.amu.edu.pl/crypto/book/part9_rsa/ch26_attacks_on_rsa.html</a></li><li><a href=\"https://www.sagemath.org/\">https://www.sagemath.org/</a></li><li><a href=\"https://github.com/fplll/fpylll\">https://github.com/fplll/fpylll</a></li><li><a href=\"https://wiki.archlinux.org/title/AUR_submission_guidelines\">https://wiki.archlinux.org/title/AUR_submission_guidelines</a></li><li><a href=\"https://a2nb.medium.com/submitting-a-package-to-the-aur-e9117d07494d\">https://a2nb.medium.com/submitting-a-package-to-the-aur-e9117d07494d</a></li></ol>"
+      ]
+    },
+    {
+      "title": "Multi-Format Steganography and Digital Forensics Toolkit",
+      "description": "Build a steganography and digital forensics toolkit that identifies, analyses and processes digital media without the user knowing the file format in advance. Use a plugin architecture: each plugin exposes a standard interface (its supported formats and its operations — analysis, embedding, extraction), and the core discovers and invokes plugins dynamically, with no changes needed to add a new one. Expose it through a CLI or GUI with two use-cases.",
+      "body": [
+        "<h3>Key Features</h3>",
+        "<h4>1. Analysis</h4>",
+        "<p>identify the format, inspect metadata (e.g. exiftool), run header analysis, and detect appended data (e.g. binwalk). Then, per format:</p>",
+        "<ul><li><strong>Images:</strong> pixel- and colour-channel statistics, bit-plane inspection, LSB analysis (zsteg, Stegsolve, StegOnline).</li><li><strong>Audio:</strong> spectral, frequency-domain and amplitude analysis; LSB and sample-rate checks; phase/echo/noise-based hidden content.</li><li><strong>Documents:</strong> hidden text, comments and metadata; embedded objects and attachments; whitespace, font and structural anomalies; zero-width and homoglyph characters; format-specific features for PDF, Office and plain text.</li></ul>",
+        "<h4>2. Embedding &amp; Extraction</h4>",
+        "<p>take a carrier, a payload and an optional password (carrier + password for extraction), pick the plugin by carrier format, and process with format-appropriate methods:</p>",
+        "<ul><li><strong>Images (PNG, BMP):</strong> LSB across RGB channels with password-derived pseudorandom placement; store a marker, payload filename, length and CRC32; check capacity first.</li><li><strong>Text:</strong> encode payload and filename in zero-width Unicode characters.</li><li><strong>WAV (16-bit PCM):</strong> embed in sample LSBs; reject unsupported formats or insufficient capacity.</li></ul>",
+        "<p>Return the carrier for download after embedding, and the payload under its original filename after extraction.</p>",
+        "<h4>Password mechanism</h4>",
+        "<p>derive keys with a password-based KDF, choose embedding positions with a CSPRNG, use authenticated encryption (AES-GCM) when encryption is enabled, and store the salt, nonce and format/version metadata.</p>",
+        "<h3>Stretch Goals</h3>",
+        "<ul><li>Video: frame-LSB embedding with pseudorandom placement and capacity estimation; frame, audio-stream and container analysis; lossless output, and check payload survival under lossy re-encoding.</li><li>Archives / containers: nested or extra files, unallocated sections, filename/timestamp and CRC/header/central-directory inconsistencies, plus a custom embed/extract pipeline.</li><li>Any other file formats, and write the analysis logic yourself where you can (Pillow, OpenCV, mutagen, pypdf and python-magic are reasonable helpers).</li></ul>",
+        "<h3>Deliverables</h3>",
+        "<p>A working CLI or GUI; a modular plugin architecture with independent analysis, embedding and extraction modules; documentation of the algorithms implemented; unit tests for embedding and extraction; sample carriers and payloads; and a demonstration of embedding, extraction and integrity verification.</p>",
+        "<h3>Resources</h3>",
+        "<ol><li><a href=\"https://book.hacktricks.xyz/crypto-and-stego/stego-tricks\">https://book.hacktricks.xyz/crypto-and-stego/stego-tricks</a></li><li><a href=\"https://book.hacktricks.xyz/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/video-and-audio-file-analysis\">https://book.hacktricks.xyz/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/video-and-audio-file-analysis</a></li><li><a href=\"https://tryhackme.com/resources/blog/ctf-category-deep-dive-forensics\">https://tryhackme.com/resources/blog/ctf-category-deep-dive-forensics</a></li><li>Standard CLI tools to know: ExifTool (metadata), binwalk (appended/embedded data), zsteg (PNG/BMP LSB).</li><li>Pillow (images), NumPy / SciPy (FFT, spectral and statistical analysis), wave (WAV), mutagen (audio metadata), pypdf(PDF), python-magic(file-type detection), OpenCV (video frames).</li></ol>"
+      ]
+    },
+    {
+      "title": "Developing Malware for Real-Time Network Monitoring and Keystroke Capture to Secure User Credentials",
+      "description": "Design a malware system that captures and monitors user activity on specific websites to secure credentials while remaining undetected by security tools.",
+      "body": [
+        "<h3>Key Features</h3>",
+        "<ul><li>Continuously monitor network traffic and send data to a remote server.</li><li>Activate a keylogger to capture input on specific websites (e.g., Instagram, Facebook) and maintain real-time records in a database.</li><li>Design a user-friendly interface for administrators to monitor activities.</li></ul>",
+        "<h3>Optional Features</h3>",
+        "<p>Clearing saved passwords to prompt re-entry, anti-detection mechanisms, and additional innovative features.</p>",
+        "<h3>Resources</h3>",
+        "<ul><li><a href=\"https://computer.howstuffworks.com/question525.htm\">https://computer.howstuffworks.com/question525.htm</a></li><li><a href=\"https://en.wikipedia.org/wiki/Network_packet\">https://en.wikipedia.org/wiki/Network_packet</a></li><li>Scapy :<br /><a href=\"https://scapy.net/\">https://scapy.net/</a><br /><a href=\"https://thepacketgeek.com/scapy/\">https://thepacketgeek.com/scapy/</a></li><li>Python socket library:<br /><a href=\"https://www.tutorialspoint.com/python/python_networking.htm\">https://www.tutorialspoint.com/python/python_networking.htm</a><br /><a href=\"https://docs.python.org/3/library/socket.html\">https://docs.python.org/3/library/socket.html</a></li><li>Flask:<br /><a href=\"https://flask.palletsprojects.com/en/3.0.x/quickstart/\">https://flask.palletsprojects.com/en/3.0.x/quickstart/</a></li><li>Network programming:<br /><a href=\"https://beej.us/guide/bgnet/\">https://beej.us/guide/bgnet/</a></li><li>Pynput<br /><a href=\"https://pynput.readthedocs.io/en/latest/\">https://pynput.readthedocs.io/en/latest/</a></li><li>Requests – Data Exfiltration to Remote Server<br /><a href=\"https://docs.python-requests.org/en/\">https://docs.python-requests.org/en/</a><br /><a href=\"https://realpython.com/python-requests/\">https://realpython.com/python-requests/</a></li><li>pygetwindow – Detect Active Window / Target Website<br /><a href=\"https://pypi.org/project/pygetwindow/\">https://pypi.org/project/pygetwindow/</a><br /><a href=\"https://github.com/asweigart/pygetwindow\">https://github.com/asweigart/pygetwindow</a></li></ul>"
+      ]
+    },
+    {
       "title": "Building a minimal Container runtime",
-      "description": "Build a lightweight Linux container runtime to see how process isolation works. Use core Linux primitives to launch programs in their own namespaces and give them a separate root filesystem.",
+      "description": "Build a minimal container runtime similar to Docker that uses core Linux primitives to isolate and run processes. The goal is to demonstrate how containers work internally by creating a lightweight system that launches applications inside independent namespaces and a custom root filesystem.",
       "body": [
-        "<ul>",
-        "<li><p><strong>Key Features:</strong></p>",
-        "</li>",
-        "<li>Use Linux namespaces (PID, UTS, MNT; optional USER/NET) to isolate processes.</li>",
-        "<li>Provide a separate root filesystem.</li>",
-        "<li>Run arbitrary commands inside the isolated environment through a simple CLI: mdocker run /bin/bash</li>",
-        "<li>Set basic resource limits using cgroups (CPU, memory, pids).</li>",
-        "<li>Re-exec the program to enter child mode and create an isolated process tree.</li>",
-        "<li>Forward the container’s stdin, stdout, and stderr to the host terminal.</li>",
-        "<li><strong>Optional Features:</strong> Implement basic virtual networking using veth pairs or isolated network namespaces.</li>",
-        "</ul>"
-      ]
-    },
-    {
-      "title": "Network Traffic Analysis",
-      "description": "Inspect a supplied, sanitised packet capture and distinguish ordinary traffic from suspicious patterns. Explain what the evidence supports in a short incident report.",
-      "body": [
-        "<ul>",
-        "  <li>Establish what ordinary traffic looks like in the sample.</li>",
-        "  <li>Summarize your findings, evidence, and limitations in a short incident report.</li>",
-        "  <li>Recommend defensive monitoring improvements based on the findings.</li>",
-        "</ul>"
-      ]
-    },
-    {
-      "title": "End-to-End Encrypted Web-Based File Storage and Sharing Platform",
-      "description": "Build a browser-based file store where users can upload, organise, and share files privately. Use strong authentication, access controls, and encryption to protect files and manage who can open them.",
-      "body": [
-        "<ul>",
-        "<li><p><strong>Key Features:</strong></p>",
-        "</li>",
-        "<li>User authentication with MFA code generation.</li>",
-        "<li>Role-based access control for shared folders and files.</li>",
-        "<li>Client-side or server-side encryption for all stored content.</li>",
-        "<li>Secure upload, download, and sharing links.</li>",
-        "<li>Detailed audit logs for all actions.</li>",
-        "<li>NOTE: The MFA code generation algorithm must be written from scratch.</li>",
-        "</ul>"
-      ]
-    },
-    {
-      "title": "Universal Steganography Tool",
-      "description": "Build a toolkit for inspecting images, audio, video, and text for hidden data. Identify supported file formats automatically and bring scanning, embedding, and extraction into one workflow.",
-      "body": [
-        "<ul>",
-        "<li><p><strong>Key Features:</strong></p>",
-        "</li>",
-        "<li>Automatically detect input file type and apply suitable steganalysis methods.</li>",
-        "<li>Analyze files for hidden information via: LSB inspection, Metadata anomalies, Appended/extra data structures.</li>",
-        "<li>Provide a modular plugin system to add new analysis algorithms.</li>",
-        "<li>Command-line interface or optional graphical interface.</li>",
-        "<li>Enable standard steganography operations like embedding and extraction in supported formats.</li>",
-        "<li>Custom Steganography Detection: Create your method for hiding data in images.</li>",
-        "</ul>"
+        "<h3>Key Features</h3>",
+        "<ul><li>Use Linux namespaces (PID, UTS, MNT; optional USER/NET) to isolate processes.</li><li>Provide a separate root filesystem.</li><li>Run arbitrary commands inside the isolated environment through a simple CLI: mdocker run /bin/bash</li><li>Set basic resource limits using cgroups (CPU, memory, pids).</li><li>Re-exec the program to enter child mode and create an isolated process tree.</li><li>Forward the container's stdin, stdout, and stderr to the host terminal.</li></ul>",
+        "<h3>Optional Features</h3>",
+        "<p>Implement basic virtual networking using veth pairs or isolated network namespaces.</p>",
+        "<h3>Resources</h3>",
+        "<ul><li><a href=\"https://codingchallenges.fyi/challenges/challenge-docker/\">https://codingchallenges.fyi/challenges/challenge-docker/</a></li><li>namespaces: <a href=\"https://man7.org/linux/man-pages/man7/namespaces.7.html\">https://man7.org/linux/man-pages/man7/namespaces.7.html</a></li><li>cgroups: <a href=\"https://docs.kernel.org/admin-guide/cgroup-v2.html\">https://docs.kernel.org/admin-guide/cgroup-v2.html</a></li><li>network namespaces: <a href=\"https://www.redhat.com/en/blog/net-namespaces\">https://www.redhat.com/en/blog/net-namespaces</a></li><li>golang tutorial for reference: <a href=\"https://www.infoq.com/articles/build-a-container-golang/\">https://www.infoq.com/articles/build-a-container-golang/</a></li><li>docker-type runtime written in python for reference: <a href=\"https://github.com/tonybaloney/mocker\">https://github.com/tonybaloney/mocker</a></li><li>python tutorial for reference: <a href=\"https://muhammadraza.me/2024/building-container-runtime-python/\">https://muhammadraza.me/2024/building-container-runtime-python/</a></li><li>docker implementation in C for reference: <a href=\"https://github.com/ananthvk/docker-clone\">https://github.com/ananthvk/docker-clone</a></li></ul>"
       ]
     }
   ]

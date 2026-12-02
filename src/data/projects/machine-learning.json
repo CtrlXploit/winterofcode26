@@ -1,37 +1,20 @@
 {
   "projects": [
     {
-      "title": "Build Your Own Machine Learning Library and a Competition",
-      "description": "Build a machine learning library from scratch, train your models on the supplied data, and evaluate them on a hidden test set. You’ll also enter the division’s Kaggle competition and document your experiments and decisions.",
+      "title": "Build Your Own Machine Learning Library and Kaggle Competition",
+      "description": "Develop a custom machine learning library by implementing the following algorithms completely from scratch:",
       "body": [
-        "<h3>Required algorithms</h3>",
-        "<ul>",
-        "<li>Linear and polynomial regression</li>",
-        "<li>Logistic regression</li>",
-        "<li>K-nearest neighbours (KNN)</li>",
-        "<li>K-means clustering</li>",
-        "<li>Decision trees</li>",
-        "<li>An N-layer neural network with suitable weight initialisation (such as He or Xavier), optimisers (such as Adam, RMSProp, or momentum), and normalisation.</li>",
-        "</ul>",
-        "<h3>Competition and evaluations</h3>",
-        "<ul>",
-        "<li>Submit entries to Kaggle and use the leaderboard to track your progress. External libraries are allowed for this part. Use only the algorithms listed above.</li>",
-        "<li>At the mid evaluation, explain the supplied PDF on machine learning theory and mathematics. Walk through your exploratory data analysis of the supplied datasets.</li>",
-        "<li>The end evaluation includes code review and other assessments. The organisers will share the remaining dates later.</li>",
-        "</ul>",
-        "<ul>",
-        "<li><p><strong>Implementation Details:</strong></p> <ul>",
-        "<li>Implement and train all required algorithms from scratch for the library task.</li>",
-        "<li>Use Jupyter Notebook or Google Colab for demonstrations.</li>",
-        "<li>Only pandas, numpy, and matplotlib may be used for the first task.</li>",
-        "</ul>",
-        "</li>",
-        "<li><p><strong>Deliverables:</strong></p> <ul>",
-        "<li>Complete code, including Kaggle submission code.</li>",
-        "<li>A comprehensive report containing: A detailed account of all experiments, Methods attempted and implemented, Methods discarded, along with reasons for discarding them.</li>",
-        "</ul>",
-        "</li>",
-        "</ul>"
+        "<ul><li>Linear and Polynomial Regression</li><li>Logistic Regression</li><li>Neural Network (dynamic, accepting a variable number of layers and neurons)</li><li>Decision Trees</li><li>K-Nearest Neighbors (KNN)</li><li>K-Means Clustering</li></ul>",
+        "<p>Evaluate the models using:</p>",
+        "<ul><li>Regression: MAE, MSE and R² score</li><li>Classification: Accuracy, Balanced Accuracy and F1 score</li></ul>",
+        "<p>If time allows, integrate optimizers (Momentum, RMSProp, Adam). As a bonus task, integrate Batch Normalization and Dropout.</p>",
+        "<p>Participants must also prepare a report documenting methodologies, experiments and design decisions. A Kaggle competition will also be hosted.</p>",
+        "<h3>Implementation Details</h3>",
+        "<ul><li>All required algorithms must be implemented from scratch, in both the library and the Kaggle competition.</li><li>Only NumPy and Pandas may be used for the implementations, For Kaggle code(exact implementation details like which libraries can be used etc, will be shared in the competition itself).</li><li>Any plotting library (Matplotlib, Seaborn, Plotly, etc.) is allowed in both the library and the Kaggle competition.</li><li>Use Jupyter Notebook or Google Colab for demonstrations.</li><li>Datasets will be shared. You may also experiment with other relevant datasets of your choice.</li></ul>",
+        "<h3>Deliverables</h3>",
+        "<ul><li>Code repository of the algorithm implementations from scratch.</li><li>Report on the algorithms implemented from scratch.</li><li>Code of the Kaggle competition.</li><li>Report on the Kaggle competition: a detailed account of all experiments, methods attempted and implemented, and methods discarded along with the reasons.</li></ul>",
+        "<h3>Timeline</h3>",
+        "<ul><li>Mid Evaluation: 3rd week of December (online). A PDF containing topics to study will be provided.</li><li>End Evaluation: After coming to campus in January. Code review and other assessments will be conducted.</li><li>Kaggle Competition: Its details, deadline and everything else will be communicated later.</li></ul>"
       ]
     }
   ]

@@ -31,7 +31,7 @@ h1, h2, h3, h4 { margin: 0 0 0.5rem; font-weight: 700; line-height: 1.2; }
 h2 { font-size: 3rem; }
 h3 { font-size: 1.75rem; }
 h4 { font-size: 1.5rem; }
-p, ul { margin: 0 0 1rem; }
+p, ul, ol { margin: 0 0 1rem; }
 img { vertical-align: middle; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
@@ -388,8 +388,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .project-card summary::after { flex: none; margin-inline-start: 1rem; padding-block-start: 7px; filter: invert(0.8); content: url("/images/chevron-down.png"); }
 .project-card[open] summary::after { content: url("/images/chevron-up.png"); }
 .project-copy { padding: 0.5rem 1.25rem 1.25rem; overflow-wrap: anywhere; }
-.project-copy ul { padding-inline-start: 1.5em; }
+.project-copy ul, .project-copy ol { padding-inline-start: 1.5em; }
 .project-copy h3 { margin-block-start: 1.25rem; font-size: 1.125rem; }
+.project-copy code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--surface-hover); font-size: 0.9em; }
+.project-meta { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.table-scroll { margin-block: 1rem 1.5rem; overflow-x: auto; }
+.project-copy table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.project-copy th, .project-copy td { padding: 0.6rem 0.75rem; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.project-copy th { background: var(--raised-surface); color: var(--ink); font-weight: 700; }
+.project-copy td { color: var(--muted); }
 #nextTrack { margin-top: 32px; color: var(--accent); font-weight: 700; }
 #nextTrack::after {
   position: relative;
