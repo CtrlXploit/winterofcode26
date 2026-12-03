@@ -49,7 +49,7 @@ export const tracks = [
     slug: "ui-ux-design",
     name: "UI UX Design",
     image: "uiux.png",
-    description: "Prototype a mobile app for learning, travel, volunteering, or shopping.",
+    description: "Mobile app design for food delivery, shared expenses, student productivity, and event booking.",
   },
   {
     slug: "blockchain",
